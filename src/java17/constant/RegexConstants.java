@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 /**
  * @author hhuabin
- * @description
+ * @description 正则表达式
  * @date 2026-11-26 11:38
  */
 public class RegexConstants {

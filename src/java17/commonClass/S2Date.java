@@ -14,9 +14,9 @@ public class S2Date {
 
         // S2Date.testLocalTime();
 
-        S2Date.testLocalDateTime();
+        // S2Date.testLocalDateTime();
 
-        // S2Date.testInstant();
+        S2Date.testInstant();
 
         // S2Date.testDateTimeFormatter();
     }
@@ -100,12 +100,18 @@ public class S2Date {
         // 指定年月日时分秒
         LocalDateTime dateTime2 = LocalDateTime.of(2026, 11, 27, 9, 30, 15);
 
-        // 通过字符串创建日期时间
+        // 通过 Date 字符串创建日期时间
         LocalDateTime dateTime3 = LocalDateTime.parse("2026-11-27T09:30:15");
+
+        // 通过格式化字符串创建日期时间
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String str = "2026-11-27 09:30:15";
+        LocalDateTime dateTime4 = LocalDateTime.parse(str, formatter);
 
         System.out.println(dateTime1);           // 2026-11-27T14:41:17.725499900
         System.out.println(dateTime2);           // 2026-11-27T09:30:15
         System.out.println(dateTime3);           // 2026-11-27T09:30:15
+        System.out.println(dateTime4);           // 2026-11-27T09:30:15
 
         // 获取年、月、日
         int year = dateTime2.getYear();          // 2026
@@ -124,26 +130,26 @@ public class S2Date {
         LocalTime time = dateTime2.toLocalTime();// 09:30:15
 
         // 增加日期时间
-        LocalDateTime dateTime4 = dateTime2.plusDays(1);
+        LocalDateTime dateTime5 = dateTime2.plusDays(1);
         // 2026-11-28T09:30:15
 
-        LocalDateTime dateTime5 = dateTime2.plusHours(2);
+        LocalDateTime dateTime6 = dateTime2.plusHours(2);
         // 2026-11-27T11:30:15
 
         // 减少日期时间
-        LocalDateTime dateTime6 = dateTime2.minusMonths(1);
+        LocalDateTime dateTime7 = dateTime2.minusMonths(1);
         // 2026-10-27T09:30:15
 
         // 修改指定字段
-        LocalDateTime dateTime7 = dateTime2.withYear(2025);
+        LocalDateTime dateTime8 = dateTime2.withYear(2025);
         // 2025-11-27T09:30:15
 
-        LocalDateTime dateTime8 = dateTime2.withHour(12);
+        LocalDateTime dateTime9 = dateTime2.withHour(12);
         // 2026-11-27T12:30:15
 
         // 日期时间比较
-        boolean before = dateTime2.isBefore(dateTime4); // true
-        boolean after = dateTime2.isAfter(dateTime4);   // false
+        boolean before = dateTime2.isBefore(dateTime5); // true
+        boolean after = dateTime2.isAfter(dateTime5);   // false
         boolean equal = dateTime2.isEqual(dateTime3);   // true
     }
 
@@ -152,23 +158,25 @@ public class S2Date {
         // 获取当前时间点
         Instant instant1 = Instant.now();
 
-        // 指定秒级时间戳
-        Instant instant2 = Instant.ofEpochSecond(1795771800L);
+        // 指定秒级时间戳(2026-11-27 14:30:00)
+        Instant instant2 = Instant.ofEpochSecond(1795761000L);
 
-        // 指定毫秒级时间戳
-        Instant instant3 = Instant.ofEpochMilli(1795771800000L);
+        // 指定毫秒级时间戳(2026-11-27 14:30:00)
+        Instant instant3 = Instant.ofEpochMilli(1795761000000L);
 
         OffsetDateTime offsetDateTime = instant1.atOffset(ZoneOffset.ofHours(8));
 
-        System.out.println(instant1);            // 2026-11-27T06:44:39.915739100Z
-        System.out.println(instant2);            // 2026-11-27T01:30:00Z
-        System.out.println(instant3);            // 2026-11-27T01:30:00Z
+        System.out.println(instant1);            // 2026-11-27T06:44:39.915739100Z 注意，这里显示是0时区时间
+        System.out.println(instant2);            // 2026-11-27T06:30:00Z 注意，这里显示是 0 时区时间
+        System.out.println(instant3);            // 2026-11-27T06:30:00Z 注意，这里显示是 0 时区时间
 
         // 获取秒级时间戳
-        long seconds = instant3.getEpochSecond(); // 1795771800
+        long seconds = instant3.getEpochSecond(); // 1795761000
+        System.out.println(seconds);
 
         // 获取毫秒级时间戳
-        long millis = instant3.toEpochMilli();    // 1795771800000
+        long millis = instant3.toEpochMilli();    // 1795761000000
+        System.out.println(millis);
 
         // 获取纳秒部分
         int nano = instant1.getNano();            // 915739100
@@ -185,6 +193,7 @@ public class S2Date {
         // 时间点比较
         boolean before = instant3.isBefore(instant4); // true
         boolean after = instant3.isAfter(instant4);   // false
+        System.out.println(before + " " + after);
     }
 
     public static void testDateTimeFormatter() {
