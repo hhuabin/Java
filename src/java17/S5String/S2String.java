@@ -8,9 +8,40 @@ package java17.S5String;
 public class S2String {
 
     public static void main(String[] args) {
-        S2String.isStringEmpty();
+        // S2String.testCreate();
+        //
+        // S2String.isStringEmpty();
+        //
+        // S2String.isStringEquals();
 
-        S2String.isStringEquals();
+        S2String.testStringBuilder();
+    }
+
+    // 测试定义
+    public static void testCreate() {
+        // 1. 字符串常量池
+        String s1 = "HelloWorld";
+
+        // 2. 编译期常量拼接
+        String s2 = "Hello" + "World";
+
+        // 3. new String() 创建
+        String s3 = new String("HelloWorld");
+
+        // 4. 运行时拼接
+        String s4 = s1 + "";
+
+        // 5. 获取常量池中的引用
+        String s5 = s3.intern();
+
+        // 相等的情况
+        System.out.println(s1 == s2); // true
+        System.out.println(s1 == s5); // true
+
+        // 不相等的情况
+        System.out.println(s1 == s3); // false
+        System.out.println(s1 == s4); // false
+        System.out.println(s3 == s4); // false
     }
 
     // 字符串判空
@@ -50,5 +81,30 @@ public class S2String {
         }
 
         return str;
+    }
+
+    public static void testStringBuilder() {
+        StringBuilder sb = new StringBuilder("Hello");
+
+        // 追加字符串
+        sb.append(" World");
+        System.out.println(sb);            // Hello World；（不需要用一个新的变量来接）
+        System.out.println(sb.length());   // 11
+
+        // 插入字符
+        sb.insert(5, '!');
+        System.out.println(sb);            // Hello! World
+
+        // 删除字符
+        sb.delete(6, 12);
+
+        // 替换字符
+        sb.replace(5, 6, ",");
+
+        // 反转字符串
+        sb.reverse();
+
+        String result = sb.toString();    // 将 StringBuilder 转换为 String
+        System.out.println(result);       // 输出：,olleH
     }
 }

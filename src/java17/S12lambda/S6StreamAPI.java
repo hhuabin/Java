@@ -1,8 +1,8 @@
 package java17.S12lambda;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * @author hhuabin
@@ -11,6 +11,10 @@ import java.util.stream.Collectors;
  */
 public class S6StreamAPI {
     public static void main(String[] args) {
-        List<String> names = new ArrayList<>(List.of("张三", "李四", "王五"));
+
+        List<String> names = new ArrayList<>(Arrays.asList("张三", "李四", "王五"));
+
+        // JDK 9+
+        // List<String> names = new ArrayList<>(List.of("张三", "李四", "王五"));
     }
 }
